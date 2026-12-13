@@ -3,6 +3,7 @@
 #include <iostream>
 using namespace std;
 
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
@@ -30,6 +31,10 @@ int main() {
     cout<<"3.Blue tint"<<endl;
     cout<<"4.Draw line"<<endl;
     cout<<"5.Read_number()"<<endl;
+    cout<<"6.Triangle"<<endl;
+    cout<<"7.Rectangle"<<endl;
+    cout<<"8.arc"<<endl;
+    cout<<"9.Circle"<<endl;
     cout<<"Enter your choice:";
     cin>>choice;
     if(choice==1){
@@ -47,8 +52,18 @@ int main() {
     else if(choice==5){
         read_number();
     }
-    
-  
+    else if(choice==6){
+        triangle(img,100,100,200,100,150,200,0,255,0);
+    }
+    else if(choice==7){
+        rectangle(img,100,100,250,100,250,200,100,200,0,255,0);
+    }
+    else if(choice==8){
+        arc(img,200,200,80,0,180,255,0,0);
+    }
+    else if(choice==9){
+        circle(img,200,200,80,255,0,0);
+    }
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {

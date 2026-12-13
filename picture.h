@@ -11,6 +11,11 @@ void grey(Picture &img);
 void tint(Picture &img);
 int read_number();
 void line(Picture &img,int x1,int y1,int x2,int y2,unsigned char r,unsigned char g,unsigned char b);
+void triangle(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,unsigned char r,unsigned char g,unsigned char b);
+void rectangle(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,int x4,int y4,
+    unsigned char r,unsigned char g,unsigned char b);
+void arc(Picture &img,int cx,int cy,int radius,int startangle,int endangle,unsigned char r,unsigned char g,unsigned char b);
+void circle(Picture &img,int cx,int cy,int radius,unsigned char r,unsigned char g,unsigned char b);
 // Required function names (students choose parameters)
 /*
 
