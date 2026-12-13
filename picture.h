@@ -6,7 +6,11 @@ struct Picture {
     int W;
     int H;
 };
-
+void red(Picture &img);
+void grey(Picture &img);
+void tint(Picture &img);
+int read_number();
+void line(Picture &img,int x1,int y1,int x2,int y2,unsigned char r,unsigned char g,unsigned char b);
 // Required function names (students choose parameters)
 /*
 

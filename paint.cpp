@@ -22,7 +22,33 @@ int main() {
     }
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
-
+ int choice;
+    cout<<"MAIN MENU"<<endl;
+  
+    cout<<"1.Grey filter"<<endl;
+    cout<<"2.Red filter"<<endl;
+    cout<<"3.Blue tint"<<endl;
+    cout<<"4.Draw line"<<endl;
+    cout<<"5.Read_number()"<<endl;
+    cout<<"Enter your choice:";
+    cin>>choice;
+    if(choice==1){
+        grey(img);
+    }
+    else if(choice==2){
+        red(img);
+    }
+    else if(choice==3){
+        tint(img);
+    }
+    else if(choice==4){
+        line(img,20,30,200,150,255,0,0);
+    }
+    else if(choice==5){
+        read_number();
+    }
+    
+  
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
@@ -58,7 +84,7 @@ int main() {
             }
         }
     }
-
+   
     return 0;
 }
 
