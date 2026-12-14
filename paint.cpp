@@ -35,6 +35,9 @@ int main() {
     cout<<"7.Rectangle"<<endl;
     cout<<"8.arc"<<endl;
     cout<<"9.Circle"<<endl;
+    cout<<"10.Shape(Pentagon)"<<endl;
+    cout<<"11.Text"<<endl;
+    cout<<"12.Mirror"<<endl;
     cout<<"Enter your choice:";
     cin>>choice;
     if(choice==1){
@@ -47,7 +50,7 @@ int main() {
         tint(img);
     }
     else if(choice==4){
-        line(img,20,30,200,150,255,0,0);
+        line(img,280,200,200,300,255,0,0);
     }
     else if(choice==5){
         read_number();
@@ -63,6 +66,36 @@ int main() {
     }
     else if(choice==9){
         circle(img,200,200,80,255,0,0);
+    }
+    else if(choice==10){
+        
+        shape(img,200,100,280,160,250,250,150,250,120,160,255,255,0);
+       
+    }
+    else if(choice==11){
+        char message[100];
+
+         cout << "Enter your message: "<<endl;
+         cin.ignore();
+         cin.getline(message, 100);
+
+         int x, y, fontSize;
+
+         cout << "Enter x position: "<<endl;
+         cin >> x;
+
+        cout << "Enter y position: "<<endl;
+        cin >> y;
+
+        cout << "Enter font size: "<<endl;
+        cin >> fontSize;
+
+        text(img, x, y, message, fontSize, 255, 0, 0);
+    }
+    else if(choice==12){
+            triangle(img,100,100,200,100,150,200,0,255,0);
+        mirror(img);
+      
     }
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press

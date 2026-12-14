@@ -1,6 +1,7 @@
 // Roll number: BSCS26016
 #include<iostream>
 #include<cmath>
+#include "raylib.h"
 #include "picture.h"
 using namespace std;
 void grey(Picture& img)
@@ -142,3 +143,166 @@ void circle(Picture &img,int cx,int cy,int radius,unsigned char r,unsigned char 
     arc(img,cx,cy,radius,0,180,r,g,b);
     arc(img,cx,cy,radius,180,360,r,g,b);
 }
+//making a pentagon shape,supposing shape function can make any function
+//the coordinates decide how the shape looks
+void shape(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,int x4,int y4,int x5,int y5,
+    unsigned char r,unsigned char g,unsigned char b){
+        line(img,x1,y1,x2,y2,r,g,b);
+        line(img,x2,y2,x3,y3,r,g,b);
+        line(img,x3,y3,x4,y4,r,g,b);
+        line(img,x1,y1,x4,y4,r,g,b);
+
+       
+    }
+void text(Picture& img, int x, int y,
+          const char* message, int fontSize,
+          unsigned char r, unsigned char g, unsigned char b)
+{
+    if (fontSize <= 0)
+        return;
+
+    unsigned char font[36][7] =
+    {
+        // A to Z
+        {14,17,17,31,17,17,17},
+        {30,17,17,30,17,17,30},
+        {14,17,16,16,16,17,14},
+        {30,17,17,17,17,17,30},
+        {31,16,16,30,16,16,31},
+        {31,16,16,30,16,16,16},
+        {14,17,16,23,17,17,15},
+        {17,17,17,31,17,17,17},
+        {14,4,4,4,4,4,14},
+        {7,2,2,2,18,18,12},
+        {17,18,20,24,20,18,17},
+        {16,16,16,16,16,16,31},
+        {17,27,21,21,17,17,17},
+        {17,25,21,19,17,17,17},
+        {14,17,17,17,17,17,14},
+        {30,17,17,30,16,16,16},
+        {14,17,17,17,21,18,13},
+        {30,17,17,30,20,18,17},
+        {15,16,16,14,1,1,30},
+        {31,4,4,4,4,4,4},
+        {17,17,17,17,17,17,14},
+        {17,17,17,17,17,10,4},
+        {17,17,17,21,21,21,10},
+        {17,17,10,4,10,17,17},
+        {17,17,10,4,4,4,4},
+        {31,1,2,4,8,16,31},
+
+        // 0 to 9
+        {14,17,19,21,25,17,14},
+        {4,12,4,4,4,4,14},
+        {14,17,1,2,4,8,31},
+        {30,1,1,14,1,1,30},
+        {2,6,10,18,31,2,2},
+        {31,16,16,30,1,1,30},
+        {14,16,16,30,17,17,14},
+        {31,1,2,4,8,8,8},
+        {14,17,17,14,17,17,14},
+        {14,17,17,15,1,1,14}
+    };
+
+    int charX = x;
+    int i = 0;
+
+    while (message[i] != '\0')
+    {
+        int index = -1;
+
+        if (message[i] >= 'A' && message[i] <= 'Z')
+        {
+            index = message[i] - 'A';
+        }
+        else if (message[i] >= '0' && message[i] <= '9')
+        {
+            index = 26 + message[i] - '0';
+        }
+
+        if (index != -1)
+        {
+            int row = 0;
+
+            while (row < 7)
+            {
+                int rowValue = font[index][row];
+                int mask = 16;
+                int col = 0;
+
+                while (col < 5)
+                {
+                    if (rowValue >= mask)
+                    {
+                        int dy = 0;
+
+                        while (dy < fontSize)
+                        {
+                            int dx = 0;
+
+                            while (dx < fontSize)
+                            {
+                                int px = charX + col * fontSize + dx;
+                                int py = y + row * fontSize + dy;
+
+                                if (px >= 0 && px < img.W &&
+                                    py >= 0 && py < img.H)
+                                {
+                                    img.pic[py][px][0] = r;
+                                    img.pic[py][px][1] = g;
+                                    img.pic[py][px][2] = b;
+                                }
+
+                                dx++;
+                            }
+
+                            dy++;
+                        }
+
+                        rowValue = rowValue - mask;
+                    }
+
+                    mask = mask / 2;
+                    col++;
+                }
+
+                row++;
+            }
+        }
+
+        
+        charX = charX + 6 * fontSize;
+        i++;
+    }
+}
+void mirror(Picture& img)
+{
+     int y = 0;
+
+        while (y < img.H / 2)
+        {
+            int x = 0;
+
+            while (x < img.W)
+            {
+                int r = img.pic[y][x][0];
+                int g = img.pic[y][x][1];
+                int b = img.pic[y][x][2];
+
+                img.pic[y][x][0] = img.pic[img.H - 1 - y][x][0];
+                img.pic[y][x][1] = img.pic[img.H - 1 - y][x][1];
+                img.pic[y][x][2] = img.pic[img.H - 1 - y][x][2];
+
+                img.pic[img.H - 1 - y][x][0] = r;
+                img.pic[img.H - 1 - y][x][1] = g;
+                img.pic[img.H - 1 - y][x][2] = b;
+
+                x++;
+            }
+
+            y++;
+        }
+    }
+
+        
+

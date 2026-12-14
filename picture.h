@@ -16,6 +16,10 @@ void rectangle(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,int x4,int
     unsigned char r,unsigned char g,unsigned char b);
 void arc(Picture &img,int cx,int cy,int radius,int startangle,int endangle,unsigned char r,unsigned char g,unsigned char b);
 void circle(Picture &img,int cx,int cy,int radius,unsigned char r,unsigned char g,unsigned char b);
+void shape(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,int x4,int y4,int x5,int y5,
+    unsigned char r,unsigned char g,unsigned char b);
+void text(Picture &img,int x,int y,const char* message,int fontSize,unsigned char r,unsigned char g,unsigned char b);
+void mirror(Picture& img);
 // Required function names (students choose parameters)
 /*
 
