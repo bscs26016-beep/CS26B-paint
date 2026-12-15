@@ -150,7 +150,9 @@ void shape(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,int x4,int y4,
         line(img,x1,y1,x2,y2,r,g,b);
         line(img,x2,y2,x3,y3,r,g,b);
         line(img,x3,y3,x4,y4,r,g,b);
-        line(img,x1,y1,x4,y4,r,g,b);
+        line(img,x3,y3,x4,y4,r,g,b);
+        line(img,x4,y4,x5,y5,r,g,b);
+        line(img,x5,y5,x1,y1,r,g,b);
 
        
     }
@@ -303,6 +305,101 @@ void mirror(Picture& img)
             y++;
         }
     }
-
+void frame(Picture &img,int thickness,unsigned char r,unsigned char g,unsigned char b){
+    int y=0;
+    while(y<img.H){
+        int x=0;
+        while(x<img.W){
+            if(x<thickness || x>=img.W-thickness || y<thickness || y>=img.H-thickness){
+                img.pic[y][x][0]=r;
+                img.pic[y][x][1]=g;
+                img.pic[y][x][2]=b;
+            }
+            x++;
+        }
+        y++;
+    }
+}
+// border adds one pixel coloured line around the image
+void border(Picture& img,unsigned char r,unsigned char g,unsigned char b){
+    int x=1;
+    while(x<img.W){
+        img.pic[0][x][0]=r;
+        img.pic[0][x][1]=g;//top-row being coloured
+        img.pic[0][x][2]=b;
         
+        img.pic[img.H][x][0]=r;
+        img.pic[img.H][x][1]=g;//bottom-row being coloured
+        img.pic[img.H][x][2]=b;
+        x++;
+    }
+    int y=1;
+    while(y<img.H){
+        img.pic[y][0][0]=r;
+        img.pic[y][0][1]=g;//left-coloumn coloured
+        img.pic[y][0][2]=b;
+
+        img.pic[y][img.W][0]=r;
+        img.pic[y][img.W][1]=g;//right-coloumn coloured
+        img.pic[y][img.W][2]=b;
+        y++;
+
+    }
+
+}
+void crop(Picture &img,int x,int y,int newWidth,int newHeight){
+   
+    if(x<0 || newWidth<=0 || x + newWidth>img.W || y<0 || newHeight<=0 || y + newHeight>img.H){
+        cout<<"Invalid crop area"<<endl;
+        return;
+    }
+    int row=0;
+    while(row<newHeight){
+        int col=0;
+        while(col<newWidth){
+            img.pic[row][col][0]=img.pic[y+row][x+col][0];//right side gives original pixel position
+            img.pic[row][col][1]=img.pic[y+row][x+col][1];
+            img.pic[row][col][2]=img.pic[y+row][x+col][2];
+            col++;
+        }
+        row++;
+    }
+    img.W=newWidth;
+    img.H=newHeight;
+}
+void scale(Picture &img,int newWidth,int newHeight){
+    if(newWidth<=0 || newHeight <=0 || newWidth>1000 || newHeight>1000){
+        cout<<"invalid dimensions"<<endl;
+        return;
+    }
+    int oldW=img.W;
+    int oldH=img.H;
+    static unsigned char temp[1000][1000][3];
+    int row=0;
+    while(row<newWidth){
+        int col=0;
+        while(col<newHeight){
+            int oldX=oldW*col/newWidth;
+            int oldY=oldH*row/newHeight;
+            temp[row][col][0]=img.pic[oldY][oldX][0];
+            temp[row][col][1]=img.pic[oldY][oldX][1];
+            temp[row][col][2]=img.pic[oldY][oldX][2];
+            col++;
+        }
+        row++;
+    }
+    row=0;
+    while(row<newWidth){
+        int col=0;
+        while(col<newHeight){
+            img.pic[row][col][0]=temp[row][col][0];
+            img.pic[row][col][1]=temp[row][col][1];
+            img.pic[row][col][2]=temp[row][col][2];
+            col++;
+    }
+    row++;
+}
+img.W=newWidth;
+img.H=newHeight;
+}
 

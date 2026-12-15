@@ -1,3 +1,4 @@
+//roll number:BSCS26016
 #ifndef PICTURE_H
 #define PICTURE_H
 
@@ -20,6 +21,12 @@ void shape(Picture &img,int x1,int y1,int x2,int y2,int x3,int y3,int x4,int y4,
     unsigned char r,unsigned char g,unsigned char b);
 void text(Picture &img,int x,int y,const char* message,int fontSize,unsigned char r,unsigned char g,unsigned char b);
 void mirror(Picture& img);
+void frame(Picture &img,int thickness,unsigned char r,unsigned char g,unsigned char b);
+void border(Picture &img,unsigned char r,unsigned char g,unsigned char b);
+void crop(Picture &img,int x,int y,int newWidth,int newHeight);
+void scale(Picture &img,int newWidth,int newHeight);
+   
+
 // Required function names (students choose parameters)
 /*
 
@@ -27,21 +34,21 @@ Must implement the following functions. Use your own judgement for deciding argu
 
 stretch
 scale
-crop
-border
-frame
-mirror
-text
-shape
-rectangle
-circle
-triangle
-arc
-line
-read_number
-tint
-grey
-red
+crop -DONE
+border - done
+frame -done
+mirror -done 
+text -done
+shape -done
+rectangle -done
+circle -done
+triangle -done
+arc -done
+line -done
+read_number -done
+tint -done
+grey -done
+red -done
 
 */
 #endif // PICTURE_H

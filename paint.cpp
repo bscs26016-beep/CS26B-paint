@@ -1,3 +1,4 @@
+//roll number:BSCS26016
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
@@ -23,7 +24,7 @@ int main() {
     }
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
- int choice;
+ 
     cout<<"MAIN MENU"<<endl;
   
     cout<<"1.Grey filter"<<endl;
@@ -38,8 +39,13 @@ int main() {
     cout<<"10.Shape(Pentagon)"<<endl;
     cout<<"11.Text"<<endl;
     cout<<"12.Mirror"<<endl;
+    cout<<"13.Frame"<<endl;
+    cout<<"14.Border"<<endl;
+    cout<<"15.Crop"<<endl;
+    cout<<"16.Scale"<<endl;
     cout<<"Enter your choice:";
-    cin>>choice;
+    int choice=read_number();
+   
     if(choice==1){
         grey(img);
     }
@@ -56,7 +62,7 @@ int main() {
         read_number();
     }
     else if(choice==6){
-        triangle(img,100,100,200,100,150,200,0,255,0);
+        triangle(img,200,50,100,200,300,200,0,255,0);
     }
     else if(choice==7){
         rectangle(img,100,100,250,100,250,200,100,200,0,255,0);
@@ -69,7 +75,13 @@ int main() {
     }
     else if(choice==10){
         
-        shape(img,200,100,280,160,250,250,150,250,120,160,255,255,0);
+      shape(img,
+      200, 100,
+      280, 160,
+      250, 250,
+      150, 250,
+      120, 160,
+      255, 0, 0);
        
     }
     else if(choice==11){
@@ -93,9 +105,40 @@ int main() {
         text(img, x, y, message, fontSize, 255, 0, 0);
     }
     else if(choice==12){
-            triangle(img,100,100,200,100,150,200,0,255,0);
+            triangle(img,200,50,100,200,300,200,0,255,0);
         mirror(img);
       
+    }
+    else if(choice==13){
+        frame(img,10,255,105,180);
+    }
+    else if(choice==14){
+        border(img,255,0,0);
+    }
+    else if(choice==15){
+    int x;
+    cout<<"Enter x:"<<endl;
+    cin>>x;
+
+    int y;
+    cout<<"Enter y:"<<endl;
+    cin>>y;
+    int newWidth;
+    cout<<"Enter width you want to crop:"<<endl;
+    cin>>newWidth;
+    int newHeight;
+    cout<<"Enter height you want to crop:"<<endl;
+    cin>>newHeight;
+          crop(img,x,y,newWidth, newHeight);
+    }
+    else if(choice==16){
+        int newWidth;
+        cout<<"Enter new width:"<<endl;
+        cin>>newWidth;
+        int newHeight;
+        cout<<"Enter new height:"<<endl;
+        cin>>newHeight;
+         scale(img,newWidth,newHeight);
     }
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
