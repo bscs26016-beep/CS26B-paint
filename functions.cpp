@@ -403,3 +403,61 @@ img.W=newWidth;
 img.H=newHeight;
 }
 
+void stretch(Picture& img, int newW, int newH)
+{
+    if (newW < img.W || newH < img.H ||
+        newW > 1000 || newH > 1000)
+    {
+        cout << "Invalid dimensions for stretching!" << endl;
+        return;
+    }
+
+    int oldW = img.W;
+    int oldH = img.H;
+
+    int y = oldH - 1;
+
+    while (y >= 0)
+    {
+        int x = oldW - 1;
+
+        while (x >= 0)
+        {
+            int r = img.pic[y][x][0];
+            int g = img.pic[y][x][1];
+            int b = img.pic[y][x][2];
+
+            int startX = x * newW / oldW;
+            int endX = (x + 1) * newW / oldW;
+
+            int startY = y * newH / oldH;
+            int endY = (y + 1) * newH / oldH;
+
+            int row = startY;
+
+            while (row < endY)
+            {
+                int col = startX;
+
+                while (col < endX)
+                {
+                    img.pic[row][col][0] = r;
+                    img.pic[row][col][1] = g;
+                    img.pic[row][col][2] = b;
+
+                    col++;
+                }
+
+                row++;
+            }
+
+            x--;
+        }
+
+        y--;
+    }
+
+    img.W = newW;
+    img.H = newH;
+}
+

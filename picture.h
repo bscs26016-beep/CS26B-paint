@@ -25,6 +25,7 @@ void frame(Picture &img,int thickness,unsigned char r,unsigned char g,unsigned c
 void border(Picture &img,unsigned char r,unsigned char g,unsigned char b);
 void crop(Picture &img,int x,int y,int newWidth,int newHeight);
 void scale(Picture &img,int newWidth,int newHeight);
+void stretch(Picture& img, int newW, int newH);
    
 
 // Required function names (students choose parameters)

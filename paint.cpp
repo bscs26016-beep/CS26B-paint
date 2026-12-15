@@ -25,25 +25,29 @@ int main() {
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
  
-    cout<<"MAIN MENU"<<endl;
-  
-    cout<<"1.Grey filter"<<endl;
-    cout<<"2.Red filter"<<endl;
-    cout<<"3.Blue tint"<<endl;
-    cout<<"4.Draw line"<<endl;
-    cout<<"5.Read_number()"<<endl;
-    cout<<"6.Triangle"<<endl;
-    cout<<"7.Rectangle"<<endl;
-    cout<<"8.arc"<<endl;
-    cout<<"9.Circle"<<endl;
-    cout<<"10.Shape(Pentagon)"<<endl;
-    cout<<"11.Text"<<endl;
-    cout<<"12.Mirror"<<endl;
-    cout<<"13.Frame"<<endl;
-    cout<<"14.Border"<<endl;
-    cout<<"15.Crop"<<endl;
-    cout<<"16.Scale"<<endl;
-    cout<<"Enter your choice:";
+
+cout << "\n";
+cout << "============================================================\n";
+cout << "                       MY PAINT APP                         \n";
+cout << "============================================================\n\n";
+
+cout << "   FILTERS             DRAWING            OTHER TOOLS\n";
+
+cout << "   1. grey             6. Triangle         11. Text\n";
+cout << "   2. red              7. Rectangle        12. Mirror\n";
+cout << "   3.tint              8. Arc              13. Frame\n";
+cout << "                       9. Circle           14. Border\n";
+cout << "                       10. Shape           4.line\n";
+
+cout << "\n";
+cout << "IMAGE EDITING\n";
+cout << "15. Crop   16. Scale   17. Stretch\n";
+
+cout << "\n============================================================\n";
+cout << "Enter your choice: ";
+
+
+   
     int choice=read_number();
    
     if(choice==1){
@@ -56,11 +60,9 @@ int main() {
         tint(img);
     }
     else if(choice==4){
-        line(img,280,200,200,300,255,0,0);
+       line(img, 50, 50, 300, 50, 255, 0, 0);
     }
-    else if(choice==5){
-        read_number();
-    }
+   
     else if(choice==6){
         triangle(img,200,50,100,200,300,200,0,255,0);
     }
@@ -139,6 +141,16 @@ int main() {
         cout<<"Enter new height:"<<endl;
         cin>>newHeight;
          scale(img,newWidth,newHeight);
+    }
+    else if(choice==17){
+          int newWidth;
+        cout<<"Enter new width:"<<endl;
+        cin>>newWidth;
+        int newHeight;
+        cout<<"Enter new height:"<<endl;
+        cin>>newHeight;
+         stretch(img,newWidth,newHeight);
+    
     }
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
